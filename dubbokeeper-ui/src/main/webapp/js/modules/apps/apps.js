@@ -28,7 +28,7 @@ apps.config(function($routeProvider){
 });
 
 
-apps.controller("consumeServiceDetails",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu){
+apps.controller("consumeServiceDetails",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu,$searchHistory){
 
     $menu.switchMenu("admin/apps");
     $scope.details=[];
@@ -67,17 +67,32 @@ apps.controller("consumeServiceDetails",function($scope,$httpWrapper,$routeParam
         val:false,
         text:"已禁用"
     }];
-    $scope.query={};
+    $scope.applicationName="应用列表";
+    // 初始化搜索历史
+    var pageKey = "appTable";
+    var savedSearch = $searchHistory.get(pageKey);
+    $scope.query = savedSearch || {};
+    // 保存搜索历史
+    $scope.saveSearchHistory = function() {
+        $searchHistory.add(pageKey, angular.copy($scope.query));
+    };
+    // 清除搜索历史
+    $scope.clearSearchHistory = function() {
+        $searchHistory.clear(pageKey);
+        $scope.query = {};
+    };
     $scope.filter=function(){
         var filterResult=[];
         if($scope.isEmpty){
             return ;
         }
         $scope.details=$queryFilter($scope.originData,$scope.query);
+        // 保存搜索历史
+        $scope.saveSearchHistory();
     }
 });
 
-apps.controller("consumerDetail",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu){
+apps.controller("consumerDetail",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu,$searchHistory){
     $menu.switchMenu("admin/apps");
     $scope.details=[];
     $scope.isEmpty=false;
@@ -93,19 +108,33 @@ apps.controller("consumerDetail",function($scope,$httpWrapper,$routeParams,$quer
             $scope.originData=data;
         }
     });
-    $scope.query={};
+    // 初始化搜索历史
+    var pageKey = "serviceTable";
+    var savedSearch = $searchHistory.get(pageKey);
+    $scope.query = savedSearch || {};
+    // 保存搜索历史
+    $scope.saveSearchHistory = function() {
+        $searchHistory.add(pageKey, angular.copy($scope.query));
+    };
+    // 清除搜索历史
+    $scope.clearSearchHistory = function() {
+        $searchHistory.clear(pageKey);
+        $scope.query = {};
+    };
     $scope.filter=function(){
         var filterResult=[];
         if($scope.isEmpty){
             return ;
         }
         $scope.details=$queryFilter($scope.originData,$scope.query);
+        // 保存搜索历史
+        $scope.saveSearchHistory();
     }
 
 });
 
 
-apps.controller("nodesDetail",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu){
+apps.controller("nodesDetail",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu,$searchHistory){
     $menu.switchMenu("admin/apps");
     $scope.details=[];
     $scope.isEmpty=false;
@@ -128,16 +157,30 @@ apps.controller("nodesDetail",function($scope,$httpWrapper,$routeParams,$queryFi
         val:'2',
         text:"消费者"
     }];
-    $scope.query={};
+    // 初始化搜索历史
+    var pageKey = "nodesDetail";
+    var savedSearch = $searchHistory.get(pageKey);
+    $scope.query = savedSearch || {};
+    // 保存搜索历史
+    $scope.saveSearchHistory = function() {
+        $searchHistory.add(pageKey, angular.copy($scope.query));
+    };
+    // 清除搜索历史
+    $scope.clearSearchHistory = function() {
+        $searchHistory.clear(pageKey);
+        $scope.query = {};
+    };
     $scope.filter=function(){
         var filterResult=[];
         if($scope.isEmpty){
             return ;
         }
         $scope.details=$queryFilter($scope.originData,$scope.query);
+        // 保存搜索历史
+        $scope.saveSearchHistory();
     }
 });
-apps.controller("consumeDetail",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu){
+apps.controller("consumeDetail",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu,$searchHistory){
     $menu.switchMenu("admin/apps");
     $scope.details=[];
     $scope.isEmpty=false;
@@ -153,13 +196,27 @@ apps.controller("consumeDetail",function($scope,$httpWrapper,$routeParams,$query
             $scope.originData=data;
         }
     });
-    $scope.query={};
+    // 初始化搜索历史
+    var pageKey = "consumeDetail";
+    var savedSearch = $searchHistory.get(pageKey);
+    $scope.query = savedSearch || {};
+    // 保存搜索历史
+    $scope.saveSearchHistory = function() {
+        $searchHistory.add(pageKey, angular.copy($scope.query));
+    };
+    // 清除搜索历史
+    $scope.clearSearchHistory = function() {
+        $searchHistory.clear(pageKey);
+        $scope.query = {};
+    };
     $scope.filter=function(){
         var filterResult=[];
         if($scope.isEmpty){
             return ;
         }
         $scope.details=$queryFilter($scope.originData,$scope.query);
+        // 保存搜索历史
+        $scope.saveSearchHistory();
     }
 });
 apps.controller("provideDetail",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu){
@@ -198,13 +255,27 @@ apps.controller("provideDetail",function($scope,$httpWrapper,$routeParams,$query
         val:false,
         text:"已禁用"
     }];
-    $scope.query={};
+    // 初始化搜索历史
+    var pageKey = "serviceTable";
+    var savedSearch = $searchHistory.get(pageKey);
+    $scope.query = savedSearch || {};
+    // 保存搜索历史
+    $scope.saveSearchHistory = function() {
+        $searchHistory.add(pageKey, angular.copy($scope.query));
+    };
+    // 清除搜索历史
+    $scope.clearSearchHistory = function() {
+        $searchHistory.clear(pageKey);
+        $scope.query = {};
+    };
     $scope.filter=function(){
         var filterResult=[];
         if($scope.isEmpty){
             return ;
         }
         $scope.details=$queryFilter($scope.originData,$scope.query);
+        // 保存搜索历史
+        $scope.saveSearchHistory();
     }
 });
 apps.controller("consumerAppTable",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu){
@@ -234,17 +305,31 @@ apps.controller("consumerAppTable",function($scope,$httpWrapper,$routeParams,$qu
         val:3,
         text:"P.AND.C"
     }];
-    $scope.query={};
+    // 初始化搜索历史
+    var pageKey = "consumerDetail";
+    var savedSearch = $searchHistory.get(pageKey);
+    $scope.query = savedSearch || {};
+    // 保存搜索历史
+    $scope.saveSearchHistory = function() {
+        $searchHistory.add(pageKey, angular.copy($scope.query));
+    };
+    // 清除搜索历史
+    $scope.clearSearchHistory = function() {
+        $searchHistory.clear(pageKey);
+        $scope.query = {};
+    };
     $scope.filter=function(){
         var filterResult=[];
         if($scope.isEmpty){
             return ;
         }
         $scope.applications=$queryFilter($scope.originData,$scope.query);
+        // 保存搜索历史
+        $scope.saveSearchHistory();
     }
 });
 
-apps.controller("appTable",function($scope,$httpWrapper,$queryFilter,$breadcrumb,$menu){
+apps.controller("appTable",function($scope,$httpWrapper,$queryFilter,$breadcrumb,$menu,$searchHistory){
     $menu.switchMenu("admin/apps");
     $scope.applications=[];
     $scope.isEmpty=false;
@@ -259,7 +344,19 @@ apps.controller("appTable",function($scope,$httpWrapper,$queryFilter,$breadcrumb
             $scope.originData=data;
         }
     });
-    $scope.query={};
+    // 初始化搜索历史
+    var pageKey = "appTable";
+    var savedSearch = $searchHistory.get(pageKey);
+    $scope.query = savedSearch || {};
+    // 保存搜索历史
+    $scope.saveSearchHistory = function() {
+        $searchHistory.add(pageKey, angular.copy($scope.query));
+    };
+    // 清除搜索历史
+    $scope.clearSearchHistory = function() {
+        $searchHistory.clear(pageKey);
+        $scope.query = {};
+    };
     $scope.typeOptions=[{
         val:1,
         text:"P"
@@ -276,10 +373,12 @@ apps.controller("appTable",function($scope,$httpWrapper,$queryFilter,$breadcrumb
             return ;
         }
         $scope.applications=$queryFilter($scope.originData,$scope.query);
+        // 保存搜索历史
+        $scope.saveSearchHistory();
     }
 });
 
-apps.controller("serviceTable",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu){
+apps.controller("serviceTable",function($scope,$httpWrapper,$routeParams,$queryFilter,$breadcrumb,$menu,$searchHistory){
     $menu.switchMenu("admin/services");
     $scope.details=[];
     $scope.isEmpty=false;
@@ -314,7 +413,19 @@ apps.controller("serviceTable",function($scope,$httpWrapper,$routeParams,$queryF
         val:false,
         text:"已禁用"
     }];
-    $scope.query={};
+    // 初始化搜索历史
+    var pageKey = "consumeServiceDetails";
+    var savedSearch = $searchHistory.get(pageKey);
+    $scope.query = savedSearch || {};
+    // 保存搜索历史
+    $scope.saveSearchHistory = function() {
+        $searchHistory.add(pageKey, angular.copy($scope.query));
+    };
+    // 清除搜索历史
+    $scope.clearSearchHistory = function() {
+        $searchHistory.clear(pageKey);
+        $scope.query = {};
+    };
     $scope.filter=function(){
         var filterResult=[];
         if($scope.isEmpty){
